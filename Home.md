@@ -99,7 +99,7 @@ By default the server config looks like this:
 
 | ![alignment = LEFT](https://i.ibb.co/cXfYFqT/2023-06-27-23-49-42.png) | ![alignment = CENTER](https://i.ibb.co/Y07kYSJ/2023-06-27-23-50-36.png) | ![alignment = RIGHT](https://i.ibb.co/3761LJf/2023-06-27-23-51-31.png) | 
 |:--:|:--:|:--:|
-| `alignment` = LEFT | `alignment` = CENTER | `ordalignmenter` = RIGHT|
+| `alignment` = LEFT | `alignment` = CENTER | `alignment` = RIGHT|
 
 * `transform_chat` - Controls whether the chat box should be moved so it does not obstruct the UI.
 
