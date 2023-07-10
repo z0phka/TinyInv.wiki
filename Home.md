@@ -227,6 +227,8 @@ Adding a modifier for an effects works almost the same way, except the fact, tha
 
 Could be of a note, that if you omit the `type` property, the mod defaults it to `item`. If you omit the `operation` property, the mod defaults it to `ADDITION`.
 
+You can download an example datapack from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/tinyinv/files/4613715).
+
 ## Implementation Details
 If there are multiple modifiers (even across multiple files) for the same item/effect and attribute (and in case of items also slot) with the same operation, they are joined into a single modifier.
 In LAN/Multiplayer, the item modifiers are synced to the clients, so they can correctly display them in the item tooltip. However, effect modifiers are not synced.
