@@ -58,7 +58,7 @@ So the value of `indexing` affects what slots become first a part of the hotbar,
 
 
 ## Client Config
-By default the server config looks like this:
+By default the client config looks like this:
 ```toml
 [general]
 	#Should draw overlay over the disabled slots
