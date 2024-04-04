@@ -1,6 +1,6 @@
 <p align="center"><img src="https://i.postimg.cc/L8VrffBk/logo.png"></p>
 
-The goal of this wiki is to explain how to configure the TinyInv mod. This wiki was made for the **1.20.1-1.1.0.0** version of the mod.
+The goal of this wiki is to explain how to configure the TinyInv mod. This wiki was made for the **1.20.1-1.1.0.1** version of the mod.
 
 
 ## How it works?
@@ -45,7 +45,7 @@ By default the server config looks like this:
 	#Allowed Values: MOJANG, TINYINV
 	indexing = "TINYINV"
 ```
-These default settings were chosen as it practically does not alter how the game works - it looks the same even though the mod is loaded. Most of these should be self-explanatory, with the possible exception of the last two.
+These default settings were chosen as they practically do not alter how the game works - it looks the same even though the mod is loaded. Most of these should be self-explanatory, with the possible exception of the last two.
 
 * `exclude_creative_mode_players` - Determines whether players who are in creative mode should be affected by the mod. If this is true, the creative mode feels the same as in Vanilla Minecraft. Spectator mode players are never affected by the mod, no matter what the value of this option is.
 * `indexing` - The way Vanilla Minecraft indexes inventory slots is rather counter-intuitive. The hotbar slots are indexed 0-8 from left to right. However, the indexes however the row above has indexes 27-35, not 9-17. TinyInv, by default, converts the Vanilla Indexing into more intuitive ones.
@@ -58,7 +58,7 @@ So the value of `indexing` affects what slots become first a part of the hotbar,
 
 
 ## Client Config
-By default the client config looks like this:
+By default, the client config looks like this:
 ```toml
 [general]
 	#Should draw overlay over the disabled slots
@@ -80,7 +80,7 @@ By default the client config looks like this:
 	#Should move and resize the chat so it is not obstructing the hotbar rows?
 	transform_chat = true
 ```
-* `disabled_slot_overlay` - TinyInv does not actually remove the slot from GUI texture, it just draw a square overlay over the area that is physically taken by the slot. Because this color matches the color of the GUI background, it looks like the slot was removed. However, with this option, you can disable this, so removed slots will still appear (however you won't be able to interact with them as they are just images).
+* `disabled_slot_overlay` - TinyInv does not actually remove the slot from GUI texture, it just draws a square overlay over the area that is physically taken by the slot. Because this color matches the color of the GUI background, it looks like the slot was removed. However, with this option, you can disable this, so removed slots will still appear (however you won't be able to interact with them as they are just images).
 * `disabled_slot_overlay_color` - Color of the overlay. Useful when you use a resource pack that changes the background color of the container GUI. The value is color RGB as base-10 integer. So the default background color ![#c6c6c6](https://placehold.co/15x15/c6c6c6/c6c6c6.png) `R:198 G:198 B:198` whose hexadecimal representation is `#c6c6c6` is `13027014` in base-10.
 * `hide_offhand` - Allows you to hide the offhand slot next to the hotbar when holding an item offhand. The offhand slot is still usable and the held items work the same - it is just that the slot is not rendered.
 * `max_slots_in_hotbar_row` - How many slots can be in a single hotbar row. If the number of hotbar slots is larger, a new row is created. If the value is 0, all slots are put into a single row.
@@ -209,7 +209,7 @@ The result `.json` file contains
 }
 ```
 
-Adding a modifier for an effects works almost the same way, except the fact, that `item` is replaced by `effect` and the `slot` property is omitted.
+Adding a modifier for an effect works almost the same way, except the fact, that `item` is replaced by `effect` and the `slot` property is omitted.
 
 ```json 
 {
@@ -233,4 +233,4 @@ You can download an example datapack from [CurseForge](https://www.curseforge.co
 If there are multiple modifiers (even across multiple files) for the same item/effect and attribute (and in case of items also slot) with the same operation, they are joined into a single modifier.
 In LAN/Multiplayer, the item modifiers are synced to the clients, so they can correctly display them in the item tooltip. However, effect modifiers are not synced.
 
-The removed slots (with the exception of the crafting slots) are filled with and unobtainable and invisible item `tinyinv:fake_item`. This is done to prevent these slots from accepting dropped items. The actual slots inside the Container are replaced by a `FakeSlot`, which can not be interacted with.
+The removed slots (with the exception of the crafting slots) are filled with an unobtainable and invisible item `tinyinv:fake_item`. This is done to prevent these slots from accepting dropped items. The actual slots inside the Container are replaced by a `FakeSlot`, which can not be interacted with.
